@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sorpresa para Vane</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Indie+Flower&display=swap" rel="stylesheet">
+    
+    <!-- Enlace al archivo CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="relative">
+    
+    <!-- Pantalla de Carga -->
+    <div id="loader" class="absolute inset-0 z-50 flex flex-col items-center justify-center bg-[#f5f7fa] transition-opacity duration-500">
+        <svg class="animate-pulse w-12 h-12 text-pink-500 mb-4" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+        <span class="text-pink-600 font-medium tracking-widest uppercase">Cargando...</span>
+    </div>
+
+    <!-- Pantalla de Inicio -->
+    <div id="screen-start" class="screen">
+        <h1 id="main-greeting"></h1>
+        <p>
+            <span id="question-text"></span>
+            <span class="cursor">█</span>
+        </p>
+        <div class="buttons">
+            <button id="btn-yes">SIIII</button>
+            <button id="btn-no">No</button>
+        </div>
+    </div>
+
+    <!-- Pantalla de Regalos -->
+    <div id="screen-gifts" class="screen hidden">
+        <h1 class="gifts-title">¡TUS REGALOS!</h1>
+        <p>Haz clic para descubrir sorpresas:</p>
+        <div class="gifts-container">
+            <div class="gift" id="btn-letter" title="Abrir carta">
+                <svg class="pixel-icon" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+                    <path fill="#FFF" d="M2 4h12v8H2z"/>
+                    <path fill="#000" d="M2 3h12v1H2zM1 4h1v8H1zM14 4h1v8h-1zM2 12h12v1H2zM2 4h1v1H2zM13 4h1v1h-1zM3 5h1v1H3zM12 5h1v1h-1zM4 6h1v1H4zM11 6h1v1h-1zM5 7h1v1H5zM10 7h1v1h-1z"/>
+                    <path fill="#ff004d" d="M7 7h1v1H7zM9 7h1v1H9zM7 8h3v1H7zM8 9h1v1H8z"/>
+                </svg>
+            </div>
+            <div class="gift" id="btn-heart" title="Tocar corazón">
+                <svg class="pixel-icon" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+                    <path fill="#000" d="M3 2h3v1H3zM10 2h3v1h-3zM2 3h1v1H2zM6 3h1v1H6zM9 3h1v1H9zM13 3h1v1h-1zM1 4h1v3H1zM7 4h2v1H7zM14 4h1v3h-1zM2 7h1v2H2zM13 7h1v2h-1zM3 9h1v2H3zM12 9h1v2h-1zM4 11h1v2H4zM11 11h1v2h-1zM5 13h1v1H5zM10 13h1v1h-1zM6 14h4v1H6z"/>
+                    <path fill="#ff004d" d="M3 3h3v1H3zM10 3h3v1h-3zM2 4h5v1H2zM9 4h5v1H9zM2 5h12v2H2zM3 7h10v2H3zM4 9h8v2H4zM5 11h6v2H5zM6 13h4v1H6z"/>
+                    <path fill="#FFF" d="M3 4h1v2H3zM4 4h1v1H4z"/>
+                </svg>
+            </div>
+            <div class="gift" id="btn-pokeball" title="Abrir Minijuego">
+                <svg class="pixel-icon" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+                    <path fill="#000" d="M5 1h6v1H5zM3 2h2v1H3zM2 3h1v2H2zM1 5h1v6H1zM11 2h2v1h-2zM13 3h1v2h-1zM14 5h1v6h-1zM2 11h1v2H2zM3 13h2v1H3zM13 11h1v2h-1zM11 13h2v1h-2zM5 14h6v1H5zM2 7h12v2H2zM6 6h4v4H6z"/>
+                    <path fill="#E3350D" d="M5 2h6v1H5zM3 3h10v2H3zM2 5h12v1H2zM2 6h4v1H2zM10 6h4v1h-4z"/>
+                    <path fill="#FFF" d="M2 9h4v1H2zM10 9h4v1h-4zM2 10h12v1H2zM3 11h10v2H3zM5 13h6v1H5zM7 7h2v2H7z"/>
+                </svg>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pantalla Carta de Texto -->
+    <div id="screen-letter" class="screen hidden">
+        <div class="paper-sheet">
+            <div class="tape"></div>
+            <p id="letter-text"></p>
+            <span class="cursor-letter">|</span>
+        </div>
+        <button class="btn-return" id="btn-close-letter">VOLVER A LOS REGALOS</button>
+    </div>
+
+    <!-- Pantalla Minijuego de Pokébolas -->
+    <div id="screen-minigame" class="screen hidden">
+        <h1 class="gifts-title" style="font-size:16px">¡ENCUENTRA LA POKÉBOLA ROSA!</h1>
+        <div id="pokeballs-container"></div>
+        <button class="btn-return" id="btn-close-minigame" style="margin-top:15px">VOLVER A LOS REGALOS</button>
+    </div>
+
+    <!-- Pantalla Carta Pokémon -->
+    <div id="screen-card" class="screen hidden">
+        <div class="pokemon-card">
+            <div class="card-header">
+                <span class="card-name">Amor Mío</span>
+                <span class="card-hp">100 HP <span class="hp-icon">❤️</span></span>
+            </div>
+            <div class="card-image-container">
+                <svg class="heart-svg" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+                    <path fill="#000" d="M3 2h3v1H3zM10 2h3v1h-3zM2 3h1v1H2zM6 3h1v1H6zM9 3h1v1H9zM13 3h1v1h-1zM1 4h1v3H1zM7 4h2v1H7zM14 4h1v3h-1zM2 7h1v2H2zM13 7h1v2h-1zM3 9h1v2H3zM12 9h1v2h-1zM4 11h1v2H4zM11 11h1v2h-1zM5 13h1v1H5zM10 13h1v1h-1zM6 14h4v1H6z"/>
+                    <path fill="#ff004d" d="M3 3h3v1H3zM10 3h3v1h-3zM2 4h5v1H2zM9 4h5v1H9zM2 5h12v2H2zM3 7h10v2H3zM4 9h8v2H4zM5 11h6v2H5zM6 13h4v1H6z"/>
+                    <path fill="#FFF" d="M3 4h1v2H3zM4 4h1v1H4z"/>
+                </svg>
+            </div>
+            <div class="card-info-bar">NO. 001 Pokémon Compañero de Aventuras</div>
+            <div class="card-attacks">
+                <div class="attack">
+                    <div class="attack-title"><span class="attack-name">Mirada Enamorada</span><span class="attack-damage">30</span></div>
+                    <div class="attack-desc">El usuario te mira directamente a los ojos. La precisión baja pero el amor aumenta al máximo.</div>
+                </div>
+                <div class="attack">
+                    <div class="attack-title"><span class="attack-name">Beso Crítico</span><span class="attack-damage">100</span></div>
+                    <div class="attack-desc">Lanza una moneda. Si cae cara o cruz, paraliza de felicidad y cura cualquier tristeza.</div>
+                </div>
+            </div>
+            <div class="card-footer">
+                <div class="footer-stat"><span class="stat-label">debilidad</span><span class="stat-value">Tú x2</span></div>
+                <div class="footer-stat"><span class="stat-label">resistencia</span><span class="stat-value">Problemas -20</span></div>
+                <div class="footer-stat"><span class="stat-label">coste retirada</span><span class="stat-value">Imposible</span></div>
+            </div>
+        </div>
+        <button class="btn-return" id="btn-close-card">GUARDAR CARTA</button>
+    </div>
+
+    <!-- Diálogos estilo RPG -->
+    <div id="rpg-dialog" class="hidden">
+        <p id="rpg-text"></p>
+        <span class="rpg-arrow">▼</span>
+    </div>
+
+    <!-- Enlace al archivo JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
